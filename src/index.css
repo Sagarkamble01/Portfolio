@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+/*
+ * LUXURY GOLD EDITORIAL LIGHT-ONLY PALETTE
+ * Warm ivory neutrals with brushed metallic gold accents.
+ * Strictly NO black, dark mode, blue, red, green, pink, purple, lavender, or neon yellow.
+ */
+:root {
+  --pearl: #fbf8f3;
+  --ivory: #f4eee3;
+  --champagne-beige: #eadfcb;
+  --sand: #dccfb8;
+  --gold: #b8913a;
+  --gold-deep: #9a7424;
+  --gold-light: #d9bc73;
+  --gold-dark: #8f6b1f;
+  --gold-sheen: #f0dca0;
+  --taupe: #8b7765;
+  --mocha: #6b5444;
+  --espresso: #3a2c25;
+  --body: #5c4a40;
+
+  /* Brushed metallic gold gradient */
+  --gold-gradient: linear-gradient(135deg, #8f6b1f, #d9bc73, #b8913a, #f0dca0, #9a7424);
+
+  /* Frosted-glass white card surfaces (60–70% opacity) */
+  --glass-surface: rgba(255, 255, 255, 0.64);
+  --glass-surface-elevated: rgba(255, 255, 255, 0.70);
+
+  /* Warm espresso & brushed gold shadow tokens (zero black rgba) */
+  --shadow-soft: 0 12px 32px -10px rgba(58, 44, 37, 0.08), 0 4px 12px -4px rgba(184, 145, 58, 0.10);
+  --shadow-card: 0 20px 44px -14px rgba(58, 44, 37, 0.11), 0 8px 20px -6px rgba(184, 145, 58, 0.14);
+  --shadow-gold-hover: 0 22px 46px -12px rgba(154, 116, 36, 0.22), 0 8px 22px -6px rgba(217, 188, 115, 0.24);
+  --shadow-arch: 0 24px 48px -12px rgba(58, 44, 37, 0.13), 0 10px 26px -8px rgba(184, 145, 58, 0.18);
+}
+
+@theme {
+  --color-pearl: var(--pearl);
+  --color-ivory: var(--ivory);
+  --color-champagne-beige: var(--champagne-beige);
+  --color-sand: var(--sand);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-gold-light: var(--gold-light);
+  --color-gold-dark: var(--gold-dark);
+  --color-gold-sheen: var(--gold-sheen);
+  --color-taupe: var(--taupe);
+  --color-mocha: var(--mocha);
+  --color-espresso: var(--espresso);
+  --color-body: var(--body);
+
+  --font-heading: "Sora", system-ui, -apple-system, sans-serif;
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--pearl);
+    color: var(--body);
+    font-family: var(--font-sans);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-heading);
+    color: var(--espresso);
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 3px;
+  }
+}
+
+/* Frosted-glass white cards (60–70% opacity) */
+.glass-card {
+  background-color: var(--glass-surface);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(220, 207, 184, 0.9);
+  box-shadow: var(--shadow-soft);
+}
+
+.glass-card-elevated {
+  background-color: var(--glass-surface-elevated);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(217, 188, 115, 0.55);
+  box-shadow: var(--shadow-card);
+}
+
+/* Brushed metallic gold primary button */
+.btn-gold-metallic {
+  background: var(--gold-gradient);
+  background-size: 160% 160%;
+  background-position: 0% 50%;
+  color: var(--espresso);
+  border: 1px solid rgba(143, 107, 31, 0.55);
+  box-shadow: var(--shadow-soft);
+  transition: background-position 0.4s ease, box-shadow 0.3s ease, transform 0.2s ease;
+}
+
+.btn-gold-metallic:hover {
+  background-position: 100% 50%;
+  box-shadow: var(--shadow-gold-hover);
+}
+
+/* Brushed metallic gold headline shimmer */
+.gold-text-shimmer {
+  background: var(--gold-gradient);
+  background-size: 180% 180%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Architectural arch-shaped frame for hero photo */
+.hero-arch-frame {
+  border-radius: 9999px 9999px 28px 28px;
+  box-shadow: var(--shadow-arch);
+}
+
+/* Thin metallic gold editorial hairline divider */
+.gold-hairline {
+  height: 1px;
+  background: linear-gradient(90deg, #8f6b1f 0%, #d9bc73 45%, #b8913a 75%, transparent 100%);
+}
+
+/* Custom subtle scrollbars in ivory & warm sand */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--ivory);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--sand);
+  border-radius: 9999px;
+  border: 2px solid var(--ivory);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--gold);
+}
