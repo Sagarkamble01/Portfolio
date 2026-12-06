@@ -1,4 +1,5 @@
 import { MotionConfig } from 'framer-motion';
+import { SpeedInsights } from '@vercel/speed-insights/react';
 import {
   BackgroundBlobs,
   CursorGlow,
@@ -47,6 +48,7 @@ export default function App() {
 
         <Footer />
       </div>
+      <SpeedInsights />
     </MotionConfig>
   );
 }
